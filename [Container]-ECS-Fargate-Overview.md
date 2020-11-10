@@ -1,4 +1,4 @@
-# Workshop - ECS on Fargate 的簡單體驗
+# Workshop - ECS on Fargate 的快速體驗
 **目的：** 快速了解 _Elastic Container Service (ECS)_ on _Fargate_ 的操作，感受 AWS 所提供的全託管無伺服器容器管理
 
 ***
