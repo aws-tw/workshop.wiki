@@ -19,6 +19,8 @@ _ 勾選 `多組 subnet (例如所有) ` 讓 _負載平衡器_ 可以分散流�
 9. 上述完成後，即可至 _管理畫面右下方_ 點擊 `Create` 
 10. 當畫面出現 `Successfully created load balancer` 並且所有訊息區塊顯示為綠色，即表示完成 _負載平衡器_ 的建立，接著在 _管理畫面右下方_ 點擊 `Close` 回到 _負載平衡器_ 清單
 11. 複製 _負載平衡器_ 的 **DNS Name** (例如：ecsworkshop-loadbalancer-1738928281.us-east-1.elb.amazonaws.com)，以供後續使用
+12. 於 _左方功能列_ 點擊 `網路與安全 > 安全群組` ，隨後在 _右方管理畫面_ 勾選 `default` 的安全群組名稱，並於 _管理畫面右上方_ 點擊 `動作 > 編輯傳入規則`
+13. 點擊左下方的 `新增規則`， _類型_ 選擇 `HTTP` 、 _來源_ 選擇 `隨處`，接著點擊 _管理畫面右下方_ 的 `儲存規則` ，以開放防火牆讓網際網路的用戶能夠建立連線到 _負載平衡器_
 
 ## 第二部分： 建立 ECS Cluster
 1. 點擊 _左上方服務_ 搜尋 `ecs` ，進入 _Elastic Container Service_ 管理畫面
@@ -45,8 +47,48 @@ _ 選擇 `80:HTTP` 、 _Target group name_ 選擇 `ecsworkshop-loadbalancer-tg` 
 5. 暫時不調整 _Auto Scaling_ 策略，在 _管理畫面右下方_ 點擊 `Next step`
 6. 上述完成後，即可至 _管理畫面右下方_ 點擊 `Create Service`
 7. 當畫面中出現 `ECS Service status - 1 of 1 completed` 並且所有訊息區塊顯示為綠色，即表示完成 _ECS Service_ 的容器服務建立，接著在 _管理畫面右下方_ 點擊 `View service` 以檢視建立的容器服務
-8. 在 _Tasks_ 頁籤中即可看到運行中的 _Container_
+
+***
+
+### 驗證
+1. 於 _Tasks_ 頁籤中即可看到運行中的1個 _Container_ (先前 _Number of tasks_ 設定值為 `1` )
+2. 開啟網頁瀏覽器，並輸入第一部分所複製的 _負載平衡器_ DNS Name，確認是否有呈現 nginx 的歡迎畫面
+
+***
 
 ## 第五部分： 手動調整 Container 運行數量
+1. 於 _左方功能列_ 點擊 `Amazon ECS > Clusters` ，隨後在 _右方管理畫面_ 點擊進入剛建立好的管理叢集 (例如：`ecsworkshop`)
+2. 於 _管理畫面下方_ 的 _Services_ 頁籤勾選剛建立的 _Service_ （例如： `ecsworkshop-service`)，並點擊上方的 `Update`
+3. 將 _Number of tasks_ 更改為 `2`，在 _管理畫面右下方_ 點擊 `Next step`
+4. 再次於 _管理畫面右下方_ 點擊 `Next step`
+5. 再次於 _管理畫面右下方_ 點擊 `Next step`
+6. 於 _管理畫面右下方_ 點擊 `Update Service`
+7. 當畫面中出現 `ECS Service status - 1 of 1 completed` 並且所有訊息區塊顯示為綠色，即表示完成 _ECS Service_ 的容器服務調整，接著在 _管理畫面右下方_ 點擊 `View service` 以檢視調整後的容器服務
+
+***
+
+### 驗證
+1. 於 _Tasks_ 頁籤中即可看到運行中 _Container_ 額外增加了 1 個
+2. 開啟網頁瀏覽器，並輸入第一部分所複製的 _負載平衡器_ DNS Name，確認是否有呈現 nginx 的歡迎畫面
+
+***
 
 ## 第六部分： 使用 Auto Scaling 動態調整 Container 運行數量
+1. 於 _左方功能列_ 點擊 `Amazon ECS > Clusters` ，隨後在 _右方管理畫面_ 點擊進入剛建立好的管理叢集 (例如：`ecsworkshop`)
+2. 於 _管理畫面下方_ 的 _Services_ 頁籤勾選剛建立的 _Service_ （例如： `ecsworkshop-service`)，並點擊上方的 `Update`
+3. 於 _管理畫面右下方_ 點擊 `Next step`
+4. 再次於 _管理畫面右下方_ 點擊 `Next step`
+5. 將 _Service Auto Scaling_ 更改為 `Configure Service Auto Scaling to adjust your service’s desired count` 、 _Minimum number of tasks_ 輸入 `2` 、 _Maximum number of tasks_ 輸入 `10`，接著點擊 `Add scaling policy`
+6. 將 _Scaling policy type_ 選擇 `Target tracking` 、 _Policy name_ 輸入 `ecsworkshop-autoscaling-policy` 、 _ECS service metric_ 選擇 `ALBRequestCountPerTarget` 、 _Target value_ 選擇 `2` 、 _Scale-out cooldown period_ 更改為 `10` 、 _Scale-out cooldown period_ 更改為 `20` 、 接著點擊右下方的 `Save`
+7. 於 _管理畫面右下方_ 點擊 `Next step`
+6. 於 _管理畫面右下方_ 點擊 `Update Service`
+7. 當畫面中出現 `ECS Service status - 5 of 5 completed` 並且所有訊息區塊顯示為綠色，即表示完成 _ECS Service_ 的容器服務調整，接著在 _管理畫面右下方_ 點擊 `View service` 以檢視調整後的容器服務
+
+***
+
+### 驗證
+1. 於 _Tasks_ 頁籤中看到運行中 _Container_ 目前為 `2` 個
+2. 開啟網頁瀏覽器，並輸入第一部分所複製的 _負載平衡器_ DNS Name，多次重新整理，並觀察運行中的 _Container_ 數量是否有變化
+3. 可於 _尋找服務_ 搜尋 `cloudwatch` ，進入 _CloudWatch_ 監控畫面觀察 _警示_ 訊息
+
+***
