@@ -47,5 +47,6 @@ _ 選擇 `80:HTTP` 、 _Target group name_ 選擇 `ecsworkshop-loadbalancer-tg` 
 7. 當畫面中出現 `ECS Service status - 1 of 1 completed` 並且所有訊息區塊顯示為綠色，即表示完成 _ECS Service_ 的容器服務建立，接著在 _管理畫面右下方_ 點擊 `View service` 以檢視建立的容器服務
 8. 在 _Tasks_ 頁籤中即可看到運行中的 _Container_
 
+## 第五部分： 手動調整 Container 運行數量
 
-## 第三部分：
+## 第六部分： 使用 Auto Scaling 動態調整 Container 運行數量
