@@ -88,7 +88,8 @@ _ 選擇 `80:HTTP` 、 _Target group name_ 選擇 `ecsworkshop-loadbalancer-tg` 
 
 ### 驗證
 1. 於 _Tasks_ 頁籤中看到運行中 _Task_ 目前為 `2` 個
-2. 開啟網頁瀏覽器，並輸入第一部分所複製的 _負載平衡器_ DNS Name，多次重新整理，並觀察運行中的 _Container_ 數量是否有變化
-3. 可於 _尋找服務_ 搜尋 `cloudwatch` ，進入 _CloudWatch_ 監控畫面觀察 _警示_ 訊息
+2. 可於 _尋找服務_ 搜尋 `cloudwatch` ，進入 _CloudWatch_ 監控畫面觀察 _警示_ 訊息
+3. 開啟網頁瀏覽器，並輸入第一部分所複製的 _負載平衡器_ DNS Name，多次重新整理，並觀察運行中的 _Task_ 數量是否有變化
+4. 閒置一段時間後，觀察運行中的 _Task_ 數量是否有變化
 
 ***
