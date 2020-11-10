@@ -51,7 +51,7 @@ _ 選擇 `80:HTTP` 、 _Target group name_ 選擇 `ecsworkshop-loadbalancer-tg` 
 ***
 
 ### 驗證
-1. 於 _Tasks_ 頁籤中即可看到運行中的1個 _Container_ (先前 _Number of tasks_ 設定值為 `1` )
+1. 於 _Tasks_ 頁籤中即可看到運行中的1個 _Task_ (先前 _Number of tasks_ 設定值為 `1` )
 2. 開啟網頁瀏覽器，並輸入第一部分所複製的 _負載平衡器_ DNS Name，確認是否有呈現 nginx 的歡迎畫面
 
 ***
@@ -68,7 +68,7 @@ _ 選擇 `80:HTTP` 、 _Target group name_ 選擇 `ecsworkshop-loadbalancer-tg` 
 ***
 
 ### 驗證
-1. 於 _Tasks_ 頁籤中即可看到運行中 _Container_ 額外增加了 1 個
+1. 於 _Tasks_ 頁籤中即可看到運行中 _Task_ 額外增加了 1 個
 2. 開啟網頁瀏覽器，並輸入第一部分所複製的 _負載平衡器_ DNS Name，確認是否有呈現 nginx 的歡迎畫面
 
 ***
@@ -87,7 +87,7 @@ _ 選擇 `80:HTTP` 、 _Target group name_ 選擇 `ecsworkshop-loadbalancer-tg` 
 ***
 
 ### 驗證
-1. 於 _Tasks_ 頁籤中看到運行中 _Container_ 目前為 `2` 個
+1. 於 _Tasks_ 頁籤中看到運行中 _Task_ 目前為 `2` 個
 2. 開啟網頁瀏覽器，並輸入第一部分所複製的 _負載平衡器_ DNS Name，多次重新整理，並觀察運行中的 _Container_ 數量是否有變化
 3. 可於 _尋找服務_ 搜尋 `cloudwatch` ，進入 _CloudWatch_ 監控畫面觀察 _警示_ 訊息
 
