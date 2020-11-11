@@ -3,6 +3,9 @@
 
 ***
 
+## 架構
+![ECS on Fargate Architecture](https://github.com/aws-tw/workshop/blob/images/Container_ECS-on-Fargate-Overview.png)
+
 ## 事前作業：
 啟動 AWS 管理控制台 (AWS Console)
 
