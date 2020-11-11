@@ -11,19 +11,19 @@
 
 ## 第一部分： 建立負載平衡器 (Load Balancer)
 1. 於 _尋找服務_ 搜尋 `ec2` ，進入 _Elastic Compute Cloud_ 管理畫面
-2. 於 _左方功能列_ 點擊 `負載平衡 > 負載平衡器` ，隨後在 _右方管理畫面_ 點擊 `Create Load Balancer` 以建立 _ECS_ 所需的 _負載平衡器_
+2. 於 _左方功能列_ 點擊 `負載平衡 > 負載平衡器` ，隨後在 _右方管理畫面_ 點擊 `Create Load Balancer` 以建立 _ECS_ 所需的_負載平衡器_
 3. 於 _Application Load Balancer_ 區塊點擊 `Create` 以建立應用 (L7) 負載平衡器
 4. 於 _Name_ 輸入 `ecsworkshop-loadbalancer` 、 _Scheme_ 選擇 `internet-facing` 、 _VPC_ 選擇 `預設的 VPC` 、 _Availability Zones
-_ 勾選 `多組 subnet (例如所有) ` 讓 _負載平衡器_ 可以分散流量至多個 _AZs (Availability Zones)_ 以滿足HA需求，其餘設定暫保持為預設值，接著在 _管理畫面右下方_ 點擊 `Next: Configure Security Settings`
+_ 勾選 `多組 subnet (例如所有) ` 讓_負載平衡器_可以分散流量至多個 _AZs (Availability Zones)_ 以滿足HA需求，其餘設定暫保持為預設值，接著在 _管理畫面右下方_ 點擊 `Next: Configure Security Settings`
 5. 於 _管理畫面右下方_ 點擊 `Next: Configure Security Group`
 6. 選擇 `default` 的 _Security Group_，接著在 _管理畫面右下方_ 點擊 `Next: Configure Routing`
 7. 於 _Name_ 輸入 `ecsworkshop-loadbalancer-tg`， _Target Type_ 選擇 `IP` ，其餘設定可保持為預設值，接著在 _管理畫面右下方_ 點擊 `Next: Register Targets`
-8. 之後將由 _ECS_ 進行容器於 _負載平衡器_ 的註冊，故保持為預設值，接著在 _管理畫面右下方_ 點擊 `Next: Review`
+8. 之後將由 _ECS_ 進行容器於_負載平衡器_的註冊，故保持為預設值，接著在 _管理畫面右下方_ 點擊 `Next: Review`
 9. 上述完成後，即可至 _管理畫面右下方_ 點擊 `Create` 
-10. 當畫面出現 `Successfully created load balancer` 並且所有訊息區塊顯示為綠色，即表示完成 _負載平衡器_ 的建立，接著在 _管理畫面右下方_ 點擊 `Close` 回到 _負載平衡器_ 清單
+10. 當畫面出現 `Successfully created load balancer` 並且所有訊息區塊顯示為綠色，即表示完成_負載平衡器_的建立，接著在 _管理畫面右下方_ 點擊 `Close` 回到_負載平衡器_清單
 11. 複製 _負載平衡器_ 的 **DNS Name** (例如：ecsworkshop-loadbalancer-1738928281.us-east-1.elb.amazonaws.com)，以供後續使用
 12. 於 _左方功能列_ 點擊 `網路與安全 > 安全群組` ，隨後在 _右方管理畫面_ 勾選 `default` 的安全群組名稱，並於 _管理畫面右上方_ 點擊 `動作 > 編輯傳入規則`
-13. 點擊左下方的 `新增規則`， _類型_ 選擇 `HTTP` 、 _來源_ 選擇 `隨處`，接著點擊 _管理畫面右下方_ 的 `儲存規則` ，以開放防火牆讓網際網路的用戶能夠建立連線到 _負載平衡器_
+13. 點擊左下方的 `新增規則`， _類型_ 選擇 `HTTP` 、 _來源_ 選擇 `隨處`，接著點擊 _管理畫面右下方_ 的 `儲存規則` ，以開放防火牆讓網際網路的用戶能夠建立連線到_負載平衡器_
 
 ## 第二部分： 建立 ECS Cluster
 1. 點擊 _左上方服務_ 搜尋 `ecs` ，進入 _Elastic Container Service_ 管理畫面
@@ -55,7 +55,7 @@ _ 選擇 `80:HTTP` 、 _Target group name_ 選擇 `ecsworkshop-loadbalancer-tg` 
 
 ### 驗證
 1. 於 _Tasks_ 頁籤中即可看到運行中的1個 _Task_ (先前 _Number of tasks_ 設定值為 `1` )
-2. 開啟網頁瀏覽器，並輸入**第一部分**所複製的 _負載平衡器_ DNS Name，確認是否有呈現 nginx 的歡迎畫面
+2. 開啟網頁瀏覽器，並輸入**第一部分**所複製的_負載平衡器_ DNS Name，確認是否有呈現 nginx 的歡迎畫面
 
 ***
 
@@ -72,7 +72,7 @@ _ 選擇 `80:HTTP` 、 _Target group name_ 選擇 `ecsworkshop-loadbalancer-tg` 
 
 ### 驗證
 1. 於 _Tasks_ 頁籤中即可看到運行中 _Task_ 額外增加了 1 個
-2. 開啟網頁瀏覽器，並輸入**第一部分**所複製的 _負載平衡器_ DNS Name，確認是否有呈現 nginx 的歡迎畫面
+2. 開啟網頁瀏覽器，並輸入**第一部分**所複製的_負載平衡器_ DNS Name，確認是否有呈現 nginx 的歡迎畫面
 
 ***
 
@@ -92,7 +92,7 @@ _ 選擇 `80:HTTP` 、 _Target group name_ 選擇 `ecsworkshop-loadbalancer-tg` 
 ### 驗證
 1. 於 _Tasks_ 頁籤中看到運行中 _Task_ 目前為 `2` 個
 2. 可於 _尋找服務_ 搜尋 `cloudwatch` ，進入 _CloudWatch_ 監控畫面觀察 _警示_ 訊息
-3. 開啟網頁瀏覽器，並輸入**第一部分**所複製的 _負載平衡器_ DNS Name，多次重新整理，並觀察運行中的 _Task_ 數量是否有變化
+3. 開啟網頁瀏覽器，並輸入**第一部分**所複製的_負載平衡器_ DNS Name，多次重新整理，並觀察運行中的 _Task_ 數量是否有變化
 4. 閒置一段時間後，觀察運行中的 _Task_ 數量是否有變化
 
 ***
